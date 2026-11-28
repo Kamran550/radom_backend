@@ -43,6 +43,7 @@ class StudentApplication extends Model
         'current_university',
         'current_course',
         'graduation_year',
+        'registered_at',
     ];
 
     protected $hidden = [
@@ -53,6 +54,7 @@ class StudentApplication extends Model
     protected $casts = [
         'date_of_birth' => 'date',
         'diploma_text' => 'array',
+        'registered_at' => 'date',
     ];
 
     /**

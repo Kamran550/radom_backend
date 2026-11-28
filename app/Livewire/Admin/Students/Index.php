@@ -42,7 +42,7 @@ class Index extends Component
     {
         $studentRole = Role::where('name', 'student')->first();
         
-        $query = User::with('role')
+        $query = User::with(['role', 'applications.studentApplication'])
             ->where('role_id', $studentRole?->id ?? 3);
 
         if ($this->search) {

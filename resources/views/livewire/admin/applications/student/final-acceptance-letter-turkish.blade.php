@@ -473,7 +473,7 @@
                 </tr>
                 <tr>
                     <td class="label-col">Kayıt Tarihi</td>
-                    <td class="value-col">{{ now()->format('d/m/Y') }}</td>
+                    <td class="value-col">{{ ($student->registered_at ?? now())->format('d/m/Y') }}</td>
                 </tr>
             </table>
         </div>

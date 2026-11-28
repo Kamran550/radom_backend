@@ -330,23 +330,13 @@ class ShowStudent extends Component
             $this->student->load('application.program.degree.translations', 'application.program.translations');
 
             // Generate diploma text in EN and TR
-            $program = $this->student->application->program;
-            $degree = $program?->degree;
-            $faculty = $program?->faculty;
-
-
-            $programNameEn = $program?->getName('EN') ?: $program?->name;
-            $programNameTr = $program?->getName('TR') ?: $program?->name;
-            $degreeNameEn = $degree?->getName('EN') ?: $degree?->name;
-            $degreeNameTr = $degree?->getName('TR') ?: $degree?->name;
-            $facultyNameEn = $faculty?->getName('EN') ?: $faculty?->name;
-            $facultyNameTr = $faculty?->getName('TR') ?: $faculty?->name;
-
-            $diplomaText = $this->generateDiplomaText($degree, $programNameEn, $programNameTr, $degreeNameEn, $degreeNameTr, $facultyNameEn, $facultyNameTr);
+            $diplomaText = $this->buildDiplomaText();
 
             // Save diploma text to student application
+            // registered_at yalnız ilk sertifikat göndərişində təyin olunur, sonra dəyişmir
             $this->student->update([
                 'diploma_text' => $diplomaText,
+                'registered_at' => $this->student->registered_at ?? now(),
             ]);
 
             Log::info('Diploma text saved', ['diploma_text' => $diplomaText]);
@@ -449,25 +439,16 @@ class ShowStudent extends Component
             }
 
             // Reload student with application relationship
-            $this->student->load('application.program.degree.translations', 'application.program.translations');
+            $this->student->load('application.program.degree.translations', 'application.program.translations', 'application.program.faculty.translations');
 
             // Generate diploma text in EN and TR
-            $program = $this->student->application->program;
-            $degree = $program?->degree;
-
-            $programNameEn = $program?->getName('EN') ?: $program?->name;
-            $programNameTr = $program?->getName('TR') ?: $program?->name;
-            $degreeNameEn = $degree?->getName('EN') ?: $degree?->name;
-            $degreeNameTr = $degree?->getName('TR') ?: $degree?->name;
-
-            $diplomaText = [
-                'en' => "Having successfully completed all the requirements of the\n{$programNameEn} Program\nin the Institute of Graduate Education,\nhas been awarded the {$degreeNameEn} Degree.",
-                'tr' => "Lisansüstü Eğitim Enstitüsünde\n{$programNameTr} Programındaki\ntüm yükümlülükleri başarıyla tamamlayarak\n{$degreeNameTr} Derecesini almaya hak kazanmıştır.",
-            ];
+            $diplomaText = $this->buildDiplomaText();
 
             // Save diploma text to student application
+            // registered_at yalnız ilk sertifikat göndərişində təyin olunur, sonra dəyişmir
             $this->student->update([
                 'diploma_text' => $diplomaText,
+                'registered_at' => $this->student->registered_at ?? now(),
             ]);
 
             Log::info('Diploma text saved', ['diploma_text' => $diplomaText]);
@@ -603,6 +584,17 @@ class ShowStudent extends Component
                 }
             }
 
+            // Generate diploma text in EN and TR
+            $diplomaText = $this->buildDiplomaText();
+
+            // registered_at yalnız ilk sertifikat göndərişində təyin olunur, sonra dəyişmir
+            $this->student->update([
+                'diploma_text' => $diplomaText,
+                'registered_at' => $this->student->registered_at ?? now(),
+            ]);
+
+            Log::info('Diploma text saved', ['diploma_text' => $diplomaText]);
+
             $mailDriver = config('mail.default');
 
             Mail::to($this->student->email)->send(new FinalAcceptanceLetterPolandMail($this->student, $user, $plainPassword));
@@ -684,6 +676,17 @@ class ShowStudent extends Component
                 }
             }
 
+            // Generate diploma text in EN and TR
+            $diplomaText = $this->buildDiplomaText();
+
+            // registered_at yalnız ilk sertifikat göndərişində təyin olunur, sonra dəyişmir
+            $this->student->update([
+                'diploma_text' => $diplomaText,
+                'registered_at' => $this->student->registered_at ?? now(),
+            ]);
+
+            Log::info('Diploma text saved', ['diploma_text' => $diplomaText]);
+
             $mailDriver = config('mail.default');
 
             Mail::to($this->student->email)->send(new FinalAcceptanceLetterPolishMail($this->student, $user, $plainPassword));
@@ -712,6 +715,25 @@ class ShowStudent extends Component
 
             session()->flash('error', $errorMessage);
         }
+    }
+
+    /**
+     * Tələbənin proqram/dərəcə/fakültə adlarından EN və TR diploma mətnini hazırlayır.
+     */
+    private function buildDiplomaText(): array
+    {
+        $program = $this->student->application->program;
+        $degree = $program?->degree;
+        $faculty = $program?->faculty;
+
+        $programNameEn = $program?->getName('EN') ?: $program?->name;
+        $programNameTr = $program?->getName('TR') ?: $program?->name;
+        $degreeNameEn = $degree?->getName('EN') ?: $degree?->name;
+        $degreeNameTr = $degree?->getName('TR') ?: $degree?->name;
+        $facultyNameEn = $faculty?->getName('EN') ?: $faculty?->name;
+        $facultyNameTr = $faculty?->getName('TR') ?: $faculty?->name;
+
+        return $this->generateDiplomaText($degree, $programNameEn, $programNameTr, $degreeNameEn, $degreeNameTr, $facultyNameEn, $facultyNameTr);
     }
 
     private function resolveDegreeType(?Degree $degree): ?DegreeTypeEnum

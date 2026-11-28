@@ -118,8 +118,15 @@
 
                         <div>
                             <label class="block text-sm font-medium text-gray-500 mb-1">Registration Date</label>
-                            <p class="text-lg font-semibold text-gray-900">
-                                {{ $student->created_at->format('d.m.Y H:i') }}</p>
+                            @php
+                                $registeredAt = $application?->studentApplication?->registered_at;
+                            @endphp
+                            @if ($registeredAt)
+                                <p class="text-lg font-semibold text-gray-900">{{ $registeredAt->format('d.m.Y') }}</p>
+                            @else
+                                <p class="text-lg font-semibold text-gray-900">{{ $student->created_at->format('d.m.Y') }}</p>
+                                <p class="text-xs text-amber-600">Not set (account creation date shown)</p>
+                            @endif
                         </div>
                     </div>
                 </div>
