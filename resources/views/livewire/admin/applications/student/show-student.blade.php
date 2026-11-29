@@ -76,6 +76,7 @@
         'Reviewed At' => $application?->reviewed_at?->format('d.m.Y H:i') ?? '—',
         'Scholarship Status' => $student->scholarship_status ?? '—',
         'Date of Registration' => $student->registered_at?->format('d.m.Y') ?? '—',
+        'Class' => $student->academicCourseLabel('EN'),
     ];
 
     // Determine which diploma and transcript to show based on degree level

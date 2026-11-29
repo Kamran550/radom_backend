@@ -465,8 +465,15 @@
             $educationTypeEn = 'Full time';
             $educationTypePl = 'Studia stacjonarne';
 
-            $classYear = $student->current_course ?? 1;
-            $classEn = "Lesson stage ({$classYear}st year)";
+            $classYear = $student->academicCourse();
+            $classOrdinal = match (true) {
+                in_array($classYear % 100, [11, 12, 13], true) => $classYear . 'th',
+                $classYear % 10 === 1 => $classYear . 'st',
+                $classYear % 10 === 2 => $classYear . 'nd',
+                $classYear % 10 === 3 => $classYear . 'rd',
+                default => $classYear . 'th',
+            };
+            $classEn = "Lesson stage ({$classOrdinal} year)";
             $classPl = "Etap zajęć ({$classYear}. rok studiów)";
 
             $scholarshipStatus = $student->scholarship_status ?? '75%';
@@ -483,8 +490,10 @@
                 $scholarshipPl = $scholarshipStatus . ' Stypendium';
             }
 
-            $startYear = $student->graduation_year ?? now()->year;
-            $endYear = $startYear + 1;
+            $graduationYears = $student->graduationAcademicYear();
+            [$startYear, $endYear] = $graduationYears
+                ? array_map('intval', explode('-', $graduationYears))
+                : [now()->year, now()->year + 1];
             $academicYearEn = "{$startYear}-{$endYear} expected graduation";
             $academicYearPl = "Rok akademicki {$startYear}-{$endYear}";
 
@@ -648,7 +657,7 @@
                 </td>
                 <td>
                     <div class="field-label">Rok studiów / Year of Study:</div>
-                    <div class="field-value">{{ $classYear }}</div>
+                    <div class="field-value">{{ $student->isGraduated() ? 'Absolwent / Graduated' : $classYear }}</div>
                 </td>
             </tr>
             <tr>

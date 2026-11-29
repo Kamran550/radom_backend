@@ -319,8 +319,8 @@
         $placeOfBirthDisplay = nationality_to_polish($student->place_of_birth ?? $student->nationality);
 
         $educationTypePl = 'Studia stacjonarne';
-        $classYear = $student->current_course ?? 1;
-        $classPl = "Etap zajec ({$classYear}. rok studiow)";
+        $classYear = $student->academicCourse();
+        $classPl = $student->isGraduated() ? 'Absolwent' : "Etap zajec ({$classYear}. rok studiow)";
 
         $scholarshipStatus = $student->scholarship_status ?? '75%';
         $scholarshipPl = '%50 Stypendium';

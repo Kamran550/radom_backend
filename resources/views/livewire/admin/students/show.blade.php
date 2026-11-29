@@ -128,6 +128,12 @@
                                 <p class="text-xs text-amber-600">Not set (account creation date shown)</p>
                             @endif
                         </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-500 mb-1">Class</label>
+                            <p class="text-lg font-semibold text-gray-900">
+                                {{ $application?->studentApplication?->academicCourseLabel('EN') ?? 'N/A' }}</p>
+                        </div>
                     </div>
                 </div>
             </div>

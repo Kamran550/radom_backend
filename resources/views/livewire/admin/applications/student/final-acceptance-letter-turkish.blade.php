@@ -469,7 +469,7 @@
                 </tr>
                 <tr>
                     <td class="label-col">Sınıf</td>
-                    <td class="value-col">DERS AŞAMASI ({{ $student->current_course ?? 1 }} SINIF)</td>
+                    <td class="value-col">{{ $student->academicCourseLabel('TR') }}</td>
                 </tr>
                 <tr>
                     <td class="label-col">Kayıt Tarihi</td>

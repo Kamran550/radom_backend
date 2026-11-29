@@ -333,10 +333,9 @@ class ShowStudent extends Component
             $diplomaText = $this->buildDiplomaText();
 
             // Save diploma text to student application
-            // registered_at yalnız ilk sertifikat göndərişində təyin olunur, sonra dəyişmir
             $this->student->update([
                 'diploma_text' => $diplomaText,
-                'registered_at' => $this->student->registered_at ?? now(),
+                ...$this->courseRegistrationData(),
             ]);
 
             Log::info('Diploma text saved', ['diploma_text' => $diplomaText]);
@@ -445,10 +444,9 @@ class ShowStudent extends Component
             $diplomaText = $this->buildDiplomaText();
 
             // Save diploma text to student application
-            // registered_at yalnız ilk sertifikat göndərişində təyin olunur, sonra dəyişmir
             $this->student->update([
                 'diploma_text' => $diplomaText,
-                'registered_at' => $this->student->registered_at ?? now(),
+                ...$this->courseRegistrationData(),
             ]);
 
             Log::info('Diploma text saved', ['diploma_text' => $diplomaText]);
@@ -587,10 +585,9 @@ class ShowStudent extends Component
             // Generate diploma text in EN and TR
             $diplomaText = $this->buildDiplomaText();
 
-            // registered_at yalnız ilk sertifikat göndərişində təyin olunur, sonra dəyişmir
             $this->student->update([
                 'diploma_text' => $diplomaText,
-                'registered_at' => $this->student->registered_at ?? now(),
+                ...$this->courseRegistrationData(),
             ]);
 
             Log::info('Diploma text saved', ['diploma_text' => $diplomaText]);
@@ -679,10 +676,9 @@ class ShowStudent extends Component
             // Generate diploma text in EN and TR
             $diplomaText = $this->buildDiplomaText();
 
-            // registered_at yalnız ilk sertifikat göndərişində təyin olunur, sonra dəyişmir
             $this->student->update([
                 'diploma_text' => $diplomaText,
-                'registered_at' => $this->student->registered_at ?? now(),
+                ...$this->courseRegistrationData(),
             ]);
 
             Log::info('Diploma text saved', ['diploma_text' => $diplomaText]);
@@ -715,6 +711,29 @@ class ShowStudent extends Component
 
             session()->flash('error', $errorMessage);
         }
+    }
+
+    /**
+     * Sertifikat göndərişində yazılan qeydiyyat və kurs datası.
+     * registered_at, current_course və course_start_date yalnız ilk göndərişdə təyin olunur, sonra dəyişmir.
+     * graduation_year müraciət anındakı təxmini dəyəri faktiki dönəmə görə dəqiqləşdirir.
+     */
+    private function courseRegistrationData(): array
+    {
+        $registeredAt = $this->student->registered_at ?? now();
+        $currentCourse = (int) ($this->student->current_course ?? 1);
+        $courseStartDate = $this->student->course_start_date
+            ?? StudentApplication::resolveCourseStartDate($registeredAt);
+        $duration = (int) ($this->student->application?->program?->degree?->duration ?? 0);
+
+        return [
+            'registered_at' => $registeredAt,
+            'current_course' => $currentCourse,
+            'course_start_date' => $courseStartDate,
+            'graduation_year' => $duration > 0
+                ? StudentApplication::calculateGraduationYear($courseStartDate, $currentCourse, $duration)
+                : $this->student->graduation_year,
+        ];
     }
 
     /**

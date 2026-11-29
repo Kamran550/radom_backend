@@ -56,6 +56,10 @@
                             Registration Date
                         </th>
                         <th scope="col"
+                            class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                            Class
+                        </th>
+                        <th scope="col"
                             class="px-6 py-4 text-right text-xs font-semibold text-gray-700 uppercase tracking-wider">
                             Actions
                         </th>
@@ -122,6 +126,15 @@
                                 @endif
                             </td>
 
+                            <!-- Class (tarixə görə hesablanan cari kurs) -->
+                            @php
+                                $latestApplication = $student->applications->sortByDesc('created_at')->first();
+                                $studentApplication = $latestApplication?->studentApplication?->setRelation('application', $latestApplication);
+                            @endphp
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">{{ $studentApplication?->academicCourseLabel('EN') ?? '-' }}</div>
+                            </td>
+
                             <!-- Actions -->
                             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                 <a href="{{ route('admin.students.show', $student) }}"
@@ -140,7 +153,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="px-6 py-12 text-center">
+                            <td colspan="8" class="px-6 py-12 text-center">
                                 <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

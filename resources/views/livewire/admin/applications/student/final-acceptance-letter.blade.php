@@ -297,13 +297,12 @@
         $facultyName = strtoupper($faculty?->name ?? 'GRADUATE SCHOOL');
 
         $studyLanguage = strtoupper($student->study_language ?? 'EN');
-        $studyLanguageLabel = 'English'
+        $studyLanguageLabel = 'English';
 
         $nationality = strtoupper($student->nationality ?? 'N/A');
         $placeOfBirth = strtoupper($student->place_of_birth ?? ($student->nationality ?? 'N/A'));
         $educationType = 'On-site Education';
-        $classYear = $student->current_course ?? 1;
-        $classLabel = "Freshman ({$classYear} Grade)";
+        $classLabel = $student->academicCourseLabel('EN');
         $scholarshipStatus = $student->scholarship_status . ' Scholarship' ?? '75% Scholarship';
 
         $startYear = $student->graduation_year ?? now()->year;

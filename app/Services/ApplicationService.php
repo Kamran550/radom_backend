@@ -158,21 +158,25 @@ class ApplicationService
     }
 
 
+    /**
+     * Müraciət anında təxmini məzuniyyət ili.
+     * Dəqiq dəyər ilk sertifikat göndəriləndə course_start_date əsasında yenidən hesablanır.
+     */
     protected function calculateGraduationYearForStudentApplication(int $duration)
     {
-        $currentYear = (int) date('Y');
-
-        return $currentYear + $duration;
+        return StudentApplication::calculateGraduationYear(
+            StudentApplication::resolveCourseStartDate(now()),
+            1,
+            $duration
+        );
     }
     protected function calculateGraduationYearForTransferApplication(int $duration, int $currentCourse, ?string $degreeType = null)
     {
-        $currentYear = (int) date('Y');
-
-        if ($degreeType === DegreeTypeEnum::MASTER_WITHOUT_THESIS->value) {
-            return $currentYear;
-        }
-
-        return $currentYear + ($duration - $currentCourse);
+        return StudentApplication::calculateGraduationYear(
+            StudentApplication::resolveCourseStartDate(now()),
+            $currentCourse,
+            $duration
+        );
     }
 
     /**
