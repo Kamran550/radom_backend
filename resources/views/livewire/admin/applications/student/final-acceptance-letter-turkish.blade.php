@@ -594,9 +594,9 @@
 
         <!-- Address Block -->
         <div class="address-block">
-            <p>Aleja Józefa Piłsudskiego 35, 09-407 Płock / Poland [ RADOM INTERNATIONAL UNIVERSITY ]</p>
+            <p>ul. Biznesowa, 26-612 Radom / Poland [ RADOM INTERNATIONAL UNIVERSITY ]</p>
             <p style="margin-top: 3px;">
-                <strong>Tel:</strong>+48579277493
+                <strong>Tel:</strong>+48 572 763 792
             </p>
             <p>
                 <strong>e-mail:</strong> admission@radomuniversity.pl | rectorate@radomuniversity.pl |

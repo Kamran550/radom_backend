@@ -15,7 +15,7 @@
         </h1>
 
         <p style="font-size: 16px; margin-bottom: 15px;">
-            Mazovya Bilim ve Teknoloji Üniversitesi'ne transfer başvurunuz ile ilgili önemli bir güncelleme paylaşmak
+            Radom International University'ye transfer başvurunuz ile ilgili önemli bir güncelleme paylaşmak
             istiyoruz.
         </p>
 
@@ -59,7 +59,7 @@
                     style="color: #007bff; text-decoration: none;">international@radomuniversity.pl</a>
             </p>
             <p style="margin: 5px 0; font-size: 14px;">
-                <strong>Telefon:</strong> +48 579 277 493
+                <strong>Telefon:</strong> +48 572 763 792
             </p>
         </div>
 
@@ -75,7 +75,7 @@
                 Uluslararası Öğrenci İşleri Müdürlüğü
             </p>
             <p style="font-size: 14px; margin: 5px 0; color: #2c3e50; font-weight: bold;">
-                Mazovya Bilim ve Teknoloji Üniversitesi
+                Radom International University
             </p>
         </div>
     </div>
@@ -83,10 +83,10 @@
     <div
         style="text-align: center; font-size: 12px; color: #6c757d; margin-top: 30px; padding-top: 20px; border-top: 1px solid #dee2e6;">
         <p style="margin: 5px 0;">
-            © {{ date('Y') }} Mazovya Bilim ve Teknoloji Üniversitesi. Tüm hakları saklıdır.
+            © {{ date('Y') }} Radom International University. Tüm hakları saklıdır.
         </p>
         <p style="margin: 5px 0;">
-            Ogrodowa 58, 00-876 Varşova / Polonya
+            ul. Biznesowa, 26-612 Radom, Poland
         </p>
     </div>
 </body>

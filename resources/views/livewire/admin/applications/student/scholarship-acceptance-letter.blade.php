@@ -510,27 +510,27 @@
         <tbody>
             <tr>
                 <td><strong>BANK NAME</strong></td>
-                <td>Santander Bank Polska S.A.</td>
+                <td>Bank Millennium S.A.</td>
             </tr>
             <tr>
                 <td><strong>CITY / COUNTRY</strong></td>
-                <td>Warszawa - Poland</td>
+                <td>Warszawa – Poland</td>
             </tr>
             <tr>
                 <td><strong>ACCOUNT NAME</strong></td>
-                <td>MAZOVIA.UNIV OF SCI AND TECH.SP.ZOO</td>
+                <td>RADOM.INT.UNIV OF SCI AND TECH.SP.ZOO</td>
             </tr>
             <tr>
                 <td><strong>IBAN</strong></td>
-                <td>PL13109010140000071219812874</td>
+                <td>PL12116022028892224598122015</td>
             </tr>
             <tr>
                 <td><strong>SWIFT CODE</strong></td>
-                <td>WBKPPLPP</td>
+                <td>BIGBPLPW</td>
             </tr>
             <tr>
                 <td><strong>DEPOSIT AMOUNT</strong></td>
-                <td>1000 EUR</td>
+                <td>1000  EUR</td>
             </tr>
         </tbody>
     </table>
@@ -643,9 +643,9 @@
         <!-- Footer Bottom Section -->
         <div style="font-size: 5.5pt; line-height: 1.2; color: #555; text-align: center; margin-top: 4px;">
             <p style="margin: 1px 0;">
-                <strong>Tel:</strong> +48 579 277 493 |
+                <strong>Tel:</strong> +48 572 763 792 |
                 <strong>Email:</strong> international@radomuniversity.pl |
-                <strong>Address:</strong> Aleja Józefa Piłsudskiego 35, 09-407 Płock / Poland |
+                <strong>Address:</strong> ul. Biznesowa, 26-612 Radom / Poland |
             </p>
         </div>
 

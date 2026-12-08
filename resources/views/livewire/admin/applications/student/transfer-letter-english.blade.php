@@ -449,8 +449,8 @@
                 <td style="width: 34%;">
                     <div class="office-block">
                         <div class="office-title navy">Biuro Spraw Studenckich / Student Affairs Office</div>
-                        Jacka Malczewskiego 29, 26-600 Radom, Poland <br>
-                        Tel: +48 73 947 16 22<br>
+                        ul. Biznesowa, 26-612 Radom / Poland <br>
+                        Tel: +48 572 763 792<br>
                         Email: rectorate@radomuniversity.pl<br>
                     </div>
                 </td>

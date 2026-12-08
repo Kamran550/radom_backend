@@ -54,7 +54,7 @@
             Director of International Student Office<br>
             <strong>World Peace University</strong></p>
             <p style="margin-top: 15px;">
-                Tel: +48 579277493<br>
+                Tel: +48 572 763 792<br>
                 Website: www.radomuniversity.pl
             </p>
         </div>

@@ -217,7 +217,7 @@
         <div class="contact-info" style="text-align: right;">
             <div>
                 <strong>E-posta:</strong> international@radomuniversity.pl<br>
-                <strong>Telefon:</strong> +48 579 277 493<br>
+                <strong>Telefon:</strong> +48 572 763 792<br>
                 <strong>Tarih:</strong> {{ now()->format('d/m/Y') }}
             </div>
 

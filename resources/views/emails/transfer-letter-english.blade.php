@@ -58,7 +58,7 @@
                     style="color: #007bff; text-decoration: none;">international@radomuniversity.pl</a>
             </p>
             <p style="margin: 5px 0; font-size: 14px;">
-                <strong>Phone:</strong> +48 579 277 493
+                <strong>Phone:</strong> +48 572 763 792
             </p>
             <p style="margin: 5px 0; font-size: 14px;">
                 <strong>Web:</strong> <a href="https://www.radomuniversity.pl"
@@ -89,8 +89,7 @@
             © {{ date('Y') }} RADOM INTERNATIONAL UNIVERSITY. All rights reserved.
         </p>
         <p style="margin: 5px 0;">
-            Aleja Józefa Piłsudskiego 35,
-            09-407 Płock / Poland
+            ul. Biznesowa, 26-612 Radom / Poland
         </p>
     </div>
 </body>

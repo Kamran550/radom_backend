@@ -473,8 +473,8 @@
             </div>
 
             <div class="address">
-                <p>Jacka Malczewskiego 29, 26-600 Radom, Poland</p>
-                <p>Tel: +48 73 947 16 22</p>
+                <p>ul. Biznesowa, 26-612 Radom / Poland</p>
+                <p>Tel: +48 572 763 792</p>
                 <p>E-mail: rectorate@radomuniversity.pl</p>
             </div>
         </div>
